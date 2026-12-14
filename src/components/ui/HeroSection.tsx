@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { motion } from "framer-motion";
 import AnimatedBackground from "./AnimatedBackground";
+import RoleCarousel from "./RoleCarousel";
 
 interface HeroSectionProps {
 	startAnimation?: boolean;
@@ -14,11 +15,11 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 		<section
 			ref={containerRef}
 			id="home"
-			className="relative min-h-screen sm:px-30 flex items-center justify-between overflow-hidden bg-[#0a0a0a]"
+			className="relative min-h-screen px-6 sm:px-12 lg:px-20 xl:px-30 py-24 lg:py-0 flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-12 lg:gap-8 overflow-hidden bg-[#0a0a0a]"
 		>
 			<AnimatedBackground startAnimation={startAnimation} />
 
-			<div className="relative w-fit max-sm:px-4">
+			<div className="relative z-10 w-full lg:w-fit max-lg:text-center max-sm:px-2 shrink-0">
 				{/* Name */}
 				<motion.h1
 					initial={{ opacity: 0, y: 20 }}
@@ -47,7 +48,7 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 					initial={{ scaleX: 0 }}
 					animate={startAnimation ? { scaleX: 1 } : { scaleX: 0 }}
 					transition={{ duration: 0.6, delay: 0.3 }}
-					className="max-sm:mx-auto mb-8 h-px w-24"
+					className="max-lg:mx-auto mb-8 h-px w-24"
 					style={{ background: "#05df72" }}
 				/>
 
@@ -56,7 +57,7 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 					initial={{ opacity: 0, y: 20 }}
 					animate={startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
 					transition={{ duration: 0.6, delay: 0.45 }}
-					className="flex flex-col sm:flex-row gap-4 max-sm:justify-center mb-14"
+					className="flex flex-col sm:flex-row gap-4 max-lg:justify-center mb-8 lg:mb-14"
 				>
 					<a
 						href="#projects"
@@ -77,8 +78,9 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 					</a>
 				</motion.div>
 			</div>
-			{/* TODO: Create dynamic animated circular element that cycles around my titles (animatedly) with different colors and icons  */}
-			<div></div>
+			<div className="relative z-10 w-full lg:flex-1 flex items-center justify-center lg:justify-end">
+				<RoleCarousel startAnimation={startAnimation} />
+			</div>
 		</section>
 	);
 };
