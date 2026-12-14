@@ -23,7 +23,9 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 				{/* Name */}
 				<motion.h1
 					initial={{ opacity: 0, y: 20 }}
-					animate={startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+					animate={
+						startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+					}
 					transition={{ duration: 0.6, delay: 0.1 }}
 					className="text-5xl sm:text-6xl md:text-7xl lg:text-[6em] font-black tracking-tight text-white mb-4"
 				>
@@ -36,7 +38,9 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 				{/* Role */}
 				<motion.p
 					initial={{ opacity: 0, y: 20 }}
-					animate={startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+					animate={
+						startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+					}
 					transition={{ duration: 0.6, delay: 0.2 }}
 					className="text-lg sm:text-2xl font-extrabold text-white/80 mb-6 tracking-wide"
 				>
@@ -55,7 +59,9 @@ const HeroSection = ({ startAnimation = true }: HeroSectionProps) => {
 				{/* CTAs */}
 				<motion.div
 					initial={{ opacity: 0, y: 20 }}
-					animate={startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+					animate={
+						startAnimation ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+					}
 					transition={{ duration: 0.6, delay: 0.45 }}
 					className="flex flex-col sm:flex-row gap-4 max-lg:justify-center mb-8 lg:mb-14"
 				>

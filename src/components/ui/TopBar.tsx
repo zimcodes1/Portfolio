@@ -28,8 +28,8 @@ export default function TopNav() {
 
 	return (
 		<div
-			className={`w-full h-16 sm:h-20 flex justify-between items-center backdrop-blur-sm pt-4 fixed top-0 left-0 px-4 sm:px-8 md:px-20 lg:px-40 z-10 transition-colors duration-300 ${
-				isPastHero ? "bg-black" : "bg-transparent"
+			className={`w-full h-16 sm:h-20 flex justify-between items-center backdrop-blur-xl pt-4 fixed top-0 left-0 px-4 sm:px-8 md:px-20 lg:px-40 z-20 transition-colors duration-300 ${
+				isPastHero ? "bg-[#111111]" : "bg-black/5"
 			}`}
 		>
 			<img
