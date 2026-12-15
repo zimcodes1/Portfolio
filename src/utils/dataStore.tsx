@@ -196,7 +196,6 @@ const cdn = (name: string) =>
 export interface SkillItem {
 	name: string;
 	img: string;
-	tier: string;
 	invertOnDark?: boolean;
 	summary: string;
 	howIUseIt: string;
@@ -221,8 +220,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "React",
 				img: cdn("react"),
-				tier: "Advanced",
-				summary: "Component-driven library for building reactive, state-managed user interfaces.",
+				summary:
+					"Component-driven library for building reactive, state-managed user interfaces.",
 				howIUseIt:
 					"My primary UI foundation across projects like Libronet, Dispensar, and PhishShield—structuring reusable hooks, clean state flows, and responsive layouts.",
 				highlights: ["Custom Hooks", "Component Systems", "SPAs"],
@@ -230,8 +229,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "TypeScript",
 				img: cdn("typescript"),
-				tier: "Proficient",
-				summary: "Statically typed superset of JavaScript for safer, self-documenting codebases.",
+				summary:
+					"Statically typed superset of JavaScript for safer, self-documenting codebases.",
 				howIUseIt:
 					"I use TypeScript across frontend and API integration layers to catch edge cases early, model domain entities cleanly, and keep refactoring predictable.",
 				highlights: ["Type Modeling", "Strict APIs", "DX"],
@@ -239,9 +238,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Next.js",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-				tier: "Proficient",
 				invertOnDark: true,
-				summary: "Full-stack React framework with SSR, routing, and edge-ready optimization.",
+				summary:
+					"Full-stack React framework with SSR, routing, and edge-ready optimization.",
 				howIUseIt:
 					"Used for SEO-friendly web apps, fast server-rendered pages, and streamlined route-based code splitting.",
 				highlights: ["App Router", "SSR", "Performance"],
@@ -249,8 +248,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Tailwind CSS",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-				tier: "Proficient",
-				summary: "Utility-first CSS framework for rapid, consistent, and responsive styling.",
+				summary:
+					"Utility-first CSS framework for rapid, consistent, and responsive styling.",
 				howIUseIt:
 					"I pair Tailwind with custom design tokens to craft dark minimalist UIs, responsive grids, and subtle glassmorphism without CSS bloat.",
 				highlights: ["Responsive UI", "Design Tokens", "Rapid Styling"],
@@ -258,21 +257,25 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "JavaScript",
 				img: cdn("javascript"),
-				tier: "Proficient",
-				summary: "Core web language powering interactive browser logic and asynchronous workflows.",
+				summary:
+					"Core web language powering interactive browser logic and asynchronous workflows.",
 				howIUseIt:
 					"Applied for DOM orchestration, browser extensions (like PhishShield Manifest v3), and async API data pipelines.",
 				highlights: ["ES6+", "Async/Await", "Browser APIs"],
 			},
 			{
 				name: "Framer Motion",
-				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framermotion/framermotion-original.svg",
-				tier: "Proficient",
+				img: "https://www.svgrepo.com/download/306070/framer.svg",
 				invertOnDark: true,
-				summary: "Production-grade motion library for fluid gestures, scroll animations, and transitions.",
+				summary:
+					"Production-grade motion library for fluid gestures, scroll animations, and transitions.",
 				howIUseIt:
 					"Used to choreograph GPU-composited micro-interactions, scroll-linked animations, and accessible reduced-motion fallbacks.",
-				highlights: ["Scroll Animations", "3D Transforms", "Micro-interactions"],
+				highlights: [
+					"Scroll Animations",
+					"3D Transforms",
+					"Micro-interactions",
+				],
 			},
 		],
 	},
@@ -285,8 +288,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Node.js",
 				img: cdn("nodejs"),
-				tier: "Advanced",
-				summary: "Event-driven JavaScript runtime for scalable network services and APIs.",
+				summary:
+					"Event-driven JavaScript runtime for scalable network services and APIs.",
 				howIUseIt:
 					"I build lightweight REST services, real-time backends, and tooling scripts with clean middleware and async error handling.",
 				highlights: ["REST APIs", "Async I/O", "Middleware"],
@@ -294,8 +297,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Python",
 				img: cdn("python"),
-				tier: "Proficient",
-				summary: "Versatile language for backend services, automation, and security tooling.",
+				summary:
+					"Versatile language for backend services, automation, and security tooling.",
 				howIUseIt:
 					"My go-to for Django/FastAPI backends, AI-powered detection pipelines in PhishShield, and scripting security checks.",
 				highlights: ["APIs", "Automation", "Security Scripting"],
@@ -303,9 +306,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Django",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg",
-				tier: "Median",
 				invertOnDark: true,
-				summary: "Batteries-included Python web framework with ORM, auth, and admin out of the box.",
+				summary:
+					"Batteries-included Python web framework with ORM, auth, and admin out of the box.",
 				howIUseIt:
 					"Powers the backend of Libronet and Dispensar—handling authentication, role-based access, and structured relational models.",
 				highlights: ["ORM", "Auth & RBAC", "DRF"],
@@ -313,8 +316,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "FastAPI",
 				img: cdn("fastapi"),
-				tier: "Intermediate",
-				summary: "High-performance async Python framework with automatic OpenAPI validation.",
+				summary:
+					"High-performance async Python framework with automatic OpenAPI validation.",
 				howIUseIt:
 					"Used in PhishShield to serve low-latency ML inference endpoints with strict Pydantic request/response schemas.",
 				highlights: ["Async Endpoints", "Pydantic", "OpenAPI"],
@@ -322,8 +325,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "PostgreSQL",
 				img: cdn("postgresql"),
-				tier: "Intermediate",
-				summary: "Battle-tested relational database known for reliability and rich querying.",
+				summary:
+					"Battle-tested relational database known for reliability and rich querying.",
 				howIUseIt:
 					"I design normalized schemas, indexed queries, and transactional data models for production web applications.",
 				highlights: ["Schema Design", "Indexing", "Transactions"],
@@ -331,8 +334,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Redis",
 				img: cdn("redis"),
-				tier: "Intermediate",
-				summary: "In-memory data store for caching, rate limiting, and fast session state.",
+				summary:
+					"In-memory data store for caching, rate limiting, and fast session state.",
 				howIUseIt:
 					"Applied for API response caching, token/session management, and protecting endpoints with rate-limiting.",
 				highlights: ["Caching", "Rate Limiting", "Sessions"],
@@ -348,8 +351,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "React Native",
 				img: cdn("react"),
-				tier: "Proficient",
-				summary: "Cross-platform framework for building native iOS and Android apps in React.",
+				summary:
+					"Cross-platform framework for building native iOS and Android apps in React.",
 				howIUseIt:
 					"I share business logic and TypeScript types across platforms while crafting smooth 60fps navigation and native-feeling lists.",
 				highlights: ["Cross-Platform", "Native Modules", "60fps UI"],
@@ -357,9 +360,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Expo",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
-				tier: "Intermediate",
 				invertOnDark: true,
-				summary: "Developer platform and toolchain that accelerates React Native builds and OTA updates.",
+				summary:
+					"Developer platform and toolchain that accelerates React Native builds and OTA updates.",
 				howIUseIt:
 					"Used for rapid prototyping, device APIs (camera, notifications, secure storage), and streamlined EAS builds.",
 				highlights: ["EAS Build", "Device APIs", "OTA Updates"],
@@ -367,8 +370,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Flutter",
 				img: cdn("flutter"),
-				tier: "Intermediate",
-				summary: "UI toolkit for compiling fast, expressive cross-platform mobile applications.",
+				summary:
+					"UI toolkit for compiling fast, expressive cross-platform mobile applications.",
 				howIUseIt:
 					"Explored for custom widget compositions and consistent rendering across Android and iOS screen densities.",
 				highlights: ["Custom Widgets", "Material & Cupertino", "Dart"],
@@ -376,8 +379,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Android",
 				img: cdn("android"),
-				tier: "Intermediate",
-				summary: "Mobile ecosystem and SDK for building and debugging Android applications.",
+				summary:
+					"Mobile ecosystem and SDK for building and debugging Android applications.",
 				howIUseIt:
 					"I test layouts across varied screen sizes, configure app permissions/manifests, and profile runtime performance.",
 				highlights: ["Permissions", "APK/AAB Builds", "Debugging"],
@@ -385,9 +388,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "iOS",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg",
-				tier: "Intermediate",
 				invertOnDark: true,
-				summary: "Apple's mobile platform with strict human-interface and privacy standards.",
+				summary:
+					"Apple's mobile platform with strict human-interface and privacy standards.",
 				howIUseIt:
 					"I design safe-area-aware interfaces, gesture-friendly navigation, and platform-appropriate typography.",
 				highlights: ["HIG", "Safe Areas", "Gestures"],
@@ -395,8 +398,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Firebase",
 				img: cdn("firebase"),
-				tier: "Intermediate",
-				summary: "Backend-as-a-service for mobile auth, real-time sync, and push notifications.",
+				summary:
+					"Backend-as-a-service for mobile auth, real-time sync, and push notifications.",
 				howIUseIt:
 					"Integrated for lightweight mobile authentication, cloud messaging, and real-time data synchronization.",
 				highlights: ["Auth", "Push Notifications", "Realtime Sync"],
@@ -412,8 +415,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Network Security",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-				tier: "Intermediate",
-				summary: "Securing traffic, protocols, and host perimeters against unauthorized access.",
+				summary:
+					"Securing traffic, protocols, and host perimeters against unauthorized access.",
 				howIUseIt:
 					"Part of my B.Sc Cybersecurity focus—analyzing packet flows, hardening Linux hosts, and configuring firewall/TLS rules.",
 				highlights: ["Traffic Analysis", "TLS/HTTPS", "Hardening"],
@@ -421,9 +424,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Penetration Testing",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg",
-				tier: "Intermediate",
 				invertOnDark: true,
-				summary: "Ethical simulation of real-world attacks to uncover vulnerabilities before adversaries.",
+				summary:
+					"Ethical simulation of real-world attacks to uncover vulnerabilities before adversaries.",
 				howIUseIt:
 					"I test web apps against OWASP Top 10 vectors (XSS, CSRF, auth bypasses) and automate recon checks with Bash and Python.",
 				highlights: ["OWASP Top 10", "Recon", "AppSec Audits"],
@@ -431,8 +434,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Cryptography",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-				tier: "Intermediate",
-				summary: "Applied encryption, hashing, and key management to protect data confidentiality and integrity.",
+				summary:
+					"Applied encryption, hashing, and key management to protect data confidentiality and integrity.",
 				howIUseIt:
 					"I implement secure password hashing, JWT/HMAC verification, and encrypted token storage in backend and mobile apps.",
 				highlights: ["Hashing", "JWT & HMAC", "Key Hygiene"],
@@ -440,9 +443,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Risk Assessment",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-				tier: "Intermediate",
 				invertOnDark: true,
-				summary: "Threat modeling and prioritizing security controls based on likelihood and impact.",
+				summary:
+					"Threat modeling and prioritizing security controls based on likelihood and impact.",
 				howIUseIt:
 					"Applied during architecture design—mapping trust boundaries, dependency risks, and least-privilege access.",
 				highlights: ["Threat Modeling", "Least Privilege", "Dependency Audits"],
@@ -450,8 +453,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Phishing Defense",
 				img: cdn("chrome"),
-				tier: "Intermediate",
-				summary: "Detecting and mitigating deceptive URLs, malicious payloads, and social-engineering vectors.",
+				summary:
+					"Detecting and mitigating deceptive URLs, malicious payloads, and social-engineering vectors.",
 				howIUseIt:
 					"Built PhishShield—combining a Manifest v3 browser extension with a FastAPI backend to flag suspicious links in real time.",
 				highlights: ["URL Inspection", "Manifest v3", "Real-Time Alerts"],
@@ -459,8 +462,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Secure Coding",
 				img: cdn("typescript"),
-				tier: "Proficient",
-				summary: "Writing defensive software that validates inputs and prevents injection or privilege escalation.",
+				summary:
+					"Writing defensive software that validates inputs and prevents injection or privilege escalation.",
 				howIUseIt:
 					"I enforce strict schema validation, parameterized queries, CSP headers, and sanitized rendering in every project.",
 				highlights: ["Input Validation", "CSP", "Zero Trust"],
@@ -476,8 +479,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Git",
 				img: cdn("git"),
-				tier: "Proficient",
-				summary: "Distributed version control for clean history, branching, and collaborative workflows.",
+				summary:
+					"Distributed version control for clean history, branching, and collaborative workflows.",
 				howIUseIt:
 					"Daily workflow for feature branching, atomic commits, code reviews, and managing releases cleanly.",
 				highlights: ["Branching", "Code Review", "Release Flow"],
@@ -485,18 +488,18 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Docker",
 				img: cdn("docker"),
-				tier: "Intermediate",
-				summary: "Containerization platform for reproducible development and deployment environments.",
+				summary:
+					"Containerization platform for reproducible development and deployment environments.",
 				howIUseIt:
 					"I containerize backend services and databases so local development matches production without environment drift.",
 				highlights: ["Containers", "Docker Compose", "Reproducibility"],
 			},
 			{
 				name: "AWS",
-				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-				tier: "Intermediate",
+				img: "https://www.svgrepo.com/download/448266/aws.svg",
 				invertOnDark: true,
-				summary: "Cloud infrastructure for compute, object storage, and scalable application hosting.",
+				summary:
+					"Cloud infrastructure for compute, object storage, and scalable application hosting.",
 				howIUseIt:
 					"Used for cloud storage, IAM least-privilege policies, and deploying backend workloads.",
 				highlights: ["IAM", "Storage", "Cloud Hosting"],
@@ -504,9 +507,9 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Vercel",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
-				tier: "Proficient",
 				invertOnDark: true,
-				summary: "Zero-config edge deployment platform with instant preview URLs for frontend apps.",
+				summary:
+					"Zero-config edge deployment platform with instant preview URLs for frontend apps.",
 				howIUseIt:
 					"Hosts my live web apps (Libronet, Dispensar, PhishShield, Medika) with automated Git-triggered CI/CD.",
 				highlights: ["Preview Deploys", "Edge CDN", "CI/CD"],
@@ -514,8 +517,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "GitHub Actions",
 				img: cdn("githubactions"),
-				tier: "Intermediate",
-				summary: "Automated CI/CD pipelines for linting, testing, and building on every push.",
+				summary:
+					"Automated CI/CD pipelines for linting, testing, and building on every push.",
 				howIUseIt:
 					"Configured to run TypeScript checks, ESLint, and build verification before merging changes.",
 				highlights: ["CI Pipelines", "Automated Checks", "Workflows"],
@@ -523,8 +526,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Linux",
 				img: cdn("linux"),
-				tier: "Proficient",
-				summary: "Open-source OS powering servers, containers, and security environments.",
+				summary:
+					"Open-source OS powering servers, containers, and security environments.",
 				howIUseIt:
 					"My daily development and server environment—comfortable with shell scripting, process management, and permissions.",
 				highlights: ["Shell", "Permissions", "Server Ops"],
@@ -540,8 +543,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "Browser Extensions",
 				img: cdn("chrome"),
-				tier: "Intermediate",
-				summary: "Extending browser capabilities with background service workers and content scripts.",
+				summary:
+					"Extending browser capabilities with background service workers and content scripts.",
 				howIUseIt:
 					"Built Manifest v3 extensions (PhishShield) that inspect page context safely and communicate with external APIs.",
 				highlights: ["Manifest v3", "Service Workers", "Content Scripts"],
@@ -549,8 +552,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "HTML5",
 				img: cdn("html5"),
-				tier: "Proficient",
-				summary: "Semantic markup foundation for accessible, SEO-friendly web documents.",
+				summary:
+					"Semantic markup foundation for accessible, SEO-friendly web documents.",
 				howIUseIt:
 					"I structure interfaces with proper landmarks, ARIA attributes, and keyboard-accessible controls.",
 				highlights: ["Semantics", "Accessibility", "ARIA"],
@@ -558,8 +561,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "CSS3",
 				img: cdn("css3"),
-				tier: "Proficient",
-				summary: "Modern styling with Grid, Flexbox, 3D transforms, and custom properties.",
+				summary:
+					"Modern styling with Grid, Flexbox, 3D transforms, and custom properties.",
 				howIUseIt:
 					"Used alongside Tailwind for custom keyframe animations, 3D perspective transforms, and responsive layouts.",
 				highlights: ["Grid & Flexbox", "3D Transforms", "Custom Props"],
@@ -567,8 +570,8 @@ export const skillCategories: SkillCategory[] = [
 			{
 				name: "REST APIs",
 				img: cdn("postman"),
-				tier: "Proficient",
-				summary: "Resource-oriented HTTP APIs for predictable client-server communication.",
+				summary:
+					"Resource-oriented HTTP APIs for predictable client-server communication.",
 				howIUseIt:
 					"I design, test, and document clean endpoints with proper status codes, pagination, and error contracts.",
 				highlights: ["HTTP Contracts", "Testing", "Integration"],

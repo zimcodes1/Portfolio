@@ -1,6 +1,5 @@
 import { type MouseEvent, useMemo, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { navLinks, socialLinks } from "../../utils/dataStore";
 
 const TOTAL_BARS = 24;
 
