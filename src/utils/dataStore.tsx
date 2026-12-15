@@ -193,104 +193,388 @@ export const projects = [
 const cdn = (name: string) =>
 	`https://cdn.jsdelivr.net/gh/devicons/devicon/icons/${name}/${name}-original.svg`;
 
-export const skillCategories = [
+export interface SkillItem {
+	name: string;
+	img: string;
+	invertOnDark?: boolean;
+	summary: string;
+	howIUseIt: string;
+	highlights: string[];
+}
+
+export interface SkillCategory {
+	id: string;
+	title: string;
+	shortTitle: string;
+	icon: React.ReactNode;
+	skills: SkillItem[];
+}
+
+export const skillCategories: SkillCategory[] = [
 	{
+		id: "frontend",
 		title: "Frontend Development",
-		icon: <Code2 className="w-5 h-5" />,
+		shortTitle: "Frontend",
+		icon: <Code2 className="w-4 h-4" />,
 		skills: [
-			{ name: "React", img: cdn("react"), tier: "Advanced" },
-			{ name: "TypeScript", img: cdn("typescript"), tier: "Proficient" },
 			{
-				name: "Tailwind",
-				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-				tier: "Proficient",
+				name: "React",
+				img: cdn("react"),
+				summary:
+					"Component-driven library for building reactive, state-managed user interfaces.",
+				howIUseIt:
+					"My primary UI foundation across projects like Libronet, Dispensar, and PhishShield—structuring reusable hooks, clean state flows, and responsive layouts.",
+				highlights: ["Custom Hooks", "Component Systems", "SPAs"],
 			},
-			{ name: "JavaScript", img: cdn("javascript"), tier: "Proficient" },
+			{
+				name: "TypeScript",
+				img: cdn("typescript"),
+				summary:
+					"Statically typed superset of JavaScript for safer, self-documenting codebases.",
+				howIUseIt:
+					"I use TypeScript across frontend and API integration layers to catch edge cases early, model domain entities cleanly, and keep refactoring predictable.",
+				highlights: ["Type Modeling", "Strict APIs", "DX"],
+			},
+			{
+				name: "Next.js",
+				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+				invertOnDark: true,
+				summary:
+					"Full-stack React framework with SSR, routing, and edge-ready optimization.",
+				howIUseIt:
+					"Used for SEO-friendly web apps, fast server-rendered pages, and streamlined route-based code splitting.",
+				highlights: ["App Router", "SSR", "Performance"],
+			},
+			{
+				name: "Tailwind CSS",
+				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+				summary:
+					"Utility-first CSS framework for rapid, consistent, and responsive styling.",
+				howIUseIt:
+					"I pair Tailwind with custom design tokens to craft dark minimalist UIs, responsive grids, and subtle glassmorphism without CSS bloat.",
+				highlights: ["Responsive UI", "Design Tokens", "Rapid Styling"],
+			},
+			{
+				name: "JavaScript",
+				img: cdn("javascript"),
+				summary:
+					"Core web language powering interactive browser logic and asynchronous workflows.",
+				howIUseIt:
+					"Applied for DOM orchestration, browser extensions (like PhishShield Manifest v3), and async API data pipelines.",
+				highlights: ["ES6+", "Async/Await", "Browser APIs"],
+			},
+			{
+				name: "Framer Motion",
+				img: "https://www.svgrepo.com/download/306070/framer.svg",
+				invertOnDark: true,
+				summary:
+					"Production-grade motion library for fluid gestures, scroll animations, and transitions.",
+				howIUseIt:
+					"Used to choreograph GPU-composited micro-interactions, scroll-linked animations, and accessible reduced-motion fallbacks.",
+				highlights: [
+					"Scroll Animations",
+					"3D Transforms",
+					"Micro-interactions",
+				],
+			},
 		],
 	},
 	{
+		id: "backend",
 		title: "Backend Development",
-		icon: <Server className="w-5 h-5" />,
+		shortTitle: "Backend",
+		icon: <Server className="w-4 h-4" />,
 		skills: [
-			{ name: "Node.js", img: cdn("nodejs"), tier: "Advanced" },
-			{ name: "Python", img: cdn("python"), tier: "Proficient" },
-			{ name: "PostgreSQL", img: cdn("postgresql"), tier: "Intermediate" },
+			{
+				name: "Node.js",
+				img: cdn("nodejs"),
+				summary:
+					"Event-driven JavaScript runtime for scalable network services and APIs.",
+				howIUseIt:
+					"I build lightweight REST services, real-time backends, and tooling scripts with clean middleware and async error handling.",
+				highlights: ["REST APIs", "Async I/O", "Middleware"],
+			},
+			{
+				name: "Python",
+				img: cdn("python"),
+				summary:
+					"Versatile language for backend services, automation, and security tooling.",
+				howIUseIt:
+					"My go-to for Django/FastAPI backends, AI-powered detection pipelines in PhishShield, and scripting security checks.",
+				highlights: ["APIs", "Automation", "Security Scripting"],
+			},
 			{
 				name: "Django",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg",
-				tier: "Median",
+				invertOnDark: true,
+				summary:
+					"Batteries-included Python web framework with ORM, auth, and admin out of the box.",
+				howIUseIt:
+					"Powers the backend of Libronet and Dispensar—handling authentication, role-based access, and structured relational models.",
+				highlights: ["ORM", "Auth & RBAC", "DRF"],
+			},
+			{
+				name: "FastAPI",
+				img: cdn("fastapi"),
+				summary:
+					"High-performance async Python framework with automatic OpenAPI validation.",
+				howIUseIt:
+					"Used in PhishShield to serve low-latency ML inference endpoints with strict Pydantic request/response schemas.",
+				highlights: ["Async Endpoints", "Pydantic", "OpenAPI"],
+			},
+			{
+				name: "PostgreSQL",
+				img: cdn("postgresql"),
+				summary:
+					"Battle-tested relational database known for reliability and rich querying.",
+				howIUseIt:
+					"I design normalized schemas, indexed queries, and transactional data models for production web applications.",
+				highlights: ["Schema Design", "Indexing", "Transactions"],
+			},
+			{
+				name: "Redis",
+				img: cdn("redis"),
+				summary:
+					"In-memory data store for caching, rate limiting, and fast session state.",
+				howIUseIt:
+					"Applied for API response caching, token/session management, and protecting endpoints with rate-limiting.",
+				highlights: ["Caching", "Rate Limiting", "Sessions"],
 			},
 		],
 	},
 	{
+		id: "mobile",
 		title: "Mobile Development",
-		icon: <Smartphone className="w-5 h-5" />,
+		shortTitle: "Mobile",
+		icon: <Smartphone className="w-4 h-4" />,
 		skills: [
-			{ name: "React Native", img: cdn("react"), tier: "Proficient" },
+			{
+				name: "React Native",
+				img: cdn("react"),
+				summary:
+					"Cross-platform framework for building native iOS and Android apps in React.",
+				howIUseIt:
+					"I share business logic and TypeScript types across platforms while crafting smooth 60fps navigation and native-feeling lists.",
+				highlights: ["Cross-Platform", "Native Modules", "60fps UI"],
+			},
 			{
 				name: "Expo",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/expo/expo-original.svg",
-				tier: "Intermediate",
+				invertOnDark: true,
+				summary:
+					"Developer platform and toolchain that accelerates React Native builds and OTA updates.",
+				howIUseIt:
+					"Used for rapid prototyping, device APIs (camera, notifications, secure storage), and streamlined EAS builds.",
+				highlights: ["EAS Build", "Device APIs", "OTA Updates"],
 			},
-			{ name: "Android", img: cdn("android"), tier: "Intermediate" },
+			{
+				name: "Flutter",
+				img: cdn("flutter"),
+				summary:
+					"UI toolkit for compiling fast, expressive cross-platform mobile applications.",
+				howIUseIt:
+					"Explored for custom widget compositions and consistent rendering across Android and iOS screen densities.",
+				highlights: ["Custom Widgets", "Material & Cupertino", "Dart"],
+			},
+			{
+				name: "Android",
+				img: cdn("android"),
+				summary:
+					"Mobile ecosystem and SDK for building and debugging Android applications.",
+				howIUseIt:
+					"I test layouts across varied screen sizes, configure app permissions/manifests, and profile runtime performance.",
+				highlights: ["Permissions", "APK/AAB Builds", "Debugging"],
+			},
 			{
 				name: "iOS",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg",
-				tier: "Intermediate",
-			},
-		],
-	},
-	{
-		title: "Tools & Deployment",
-		icon: <Wrench className="w-5 h-5" />,
-		skills: [
-			{ name: "Git", img: cdn("git"), tier: "Proficient" },
-			{ name: "Docker", img: cdn("docker"), tier: "Intermediate" },
-			{
-				name: "AWS",
-				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-				tier: "Intermediate",
+				invertOnDark: true,
+				summary:
+					"Apple's mobile platform with strict human-interface and privacy standards.",
+				howIUseIt:
+					"I design safe-area-aware interfaces, gesture-friendly navigation, and platform-appropriate typography.",
+				highlights: ["HIG", "Safe Areas", "Gestures"],
 			},
 			{
-				name: "Vercel",
-				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
-				tier: "Proficient",
+				name: "Firebase",
+				img: cdn("firebase"),
+				summary:
+					"Backend-as-a-service for mobile auth, real-time sync, and push notifications.",
+				howIUseIt:
+					"Integrated for lightweight mobile authentication, cloud messaging, and real-time data synchronization.",
+				highlights: ["Auth", "Push Notifications", "Realtime Sync"],
 			},
 		],
 	},
 	{
-		title: "Others",
-		icon: <LayoutGrid className="w-5 h-5" />,
-		skills: [
-			{ name: "FastAPI", img: cdn("fastapi"), tier: "Intermediate" },
-			{ name: "Browser Extension", img: cdn("chrome"), tier: "Intermediate" },
-			{ name: "HTML", img: cdn("html5"), tier: "Proficient" },
-			{ name: "CSS", img: cdn("css3"), tier: "Proficient" },
-		],
-	},
-	{
+		id: "cybersecurity",
 		title: "Cybersecurity",
-		icon: <Shield className="w-5 h-5" />,
+		shortTitle: "Security",
+		icon: <Shield className="w-4 h-4" />,
 		skills: [
 			{
 				name: "Network Security",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-				tier: "Intermediate",
+				summary:
+					"Securing traffic, protocols, and host perimeters against unauthorized access.",
+				howIUseIt:
+					"Part of my B.Sc Cybersecurity focus—analyzing packet flows, hardening Linux hosts, and configuring firewall/TLS rules.",
+				highlights: ["Traffic Analysis", "TLS/HTTPS", "Hardening"],
 			},
 			{
 				name: "Penetration Testing",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg",
-				tier: "Intermediate",
+				invertOnDark: true,
+				summary:
+					"Ethical simulation of real-world attacks to uncover vulnerabilities before adversaries.",
+				howIUseIt:
+					"I test web apps against OWASP Top 10 vectors (XSS, CSRF, auth bypasses) and automate recon checks with Bash and Python.",
+				highlights: ["OWASP Top 10", "Recon", "AppSec Audits"],
 			},
 			{
 				name: "Cryptography",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-				tier: "Intermediate",
+				summary:
+					"Applied encryption, hashing, and key management to protect data confidentiality and integrity.",
+				howIUseIt:
+					"I implement secure password hashing, JWT/HMAC verification, and encrypted token storage in backend and mobile apps.",
+				highlights: ["Hashing", "JWT & HMAC", "Key Hygiene"],
 			},
 			{
 				name: "Risk Assessment",
 				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-				tier: "Intermediate",
+				invertOnDark: true,
+				summary:
+					"Threat modeling and prioritizing security controls based on likelihood and impact.",
+				howIUseIt:
+					"Applied during architecture design—mapping trust boundaries, dependency risks, and least-privilege access.",
+				highlights: ["Threat Modeling", "Least Privilege", "Dependency Audits"],
+			},
+			{
+				name: "Phishing Defense",
+				img: cdn("chrome"),
+				summary:
+					"Detecting and mitigating deceptive URLs, malicious payloads, and social-engineering vectors.",
+				howIUseIt:
+					"Built PhishShield—combining a Manifest v3 browser extension with a FastAPI backend to flag suspicious links in real time.",
+				highlights: ["URL Inspection", "Manifest v3", "Real-Time Alerts"],
+			},
+			{
+				name: "Secure Coding",
+				img: cdn("typescript"),
+				summary:
+					"Writing defensive software that validates inputs and prevents injection or privilege escalation.",
+				howIUseIt:
+					"I enforce strict schema validation, parameterized queries, CSP headers, and sanitized rendering in every project.",
+				highlights: ["Input Validation", "CSP", "Zero Trust"],
+			},
+		],
+	},
+	{
+		id: "tools",
+		title: "Tools & Deployment",
+		shortTitle: "Tools & Cloud",
+		icon: <Wrench className="w-4 h-4" />,
+		skills: [
+			{
+				name: "Git",
+				img: cdn("git"),
+				summary:
+					"Distributed version control for clean history, branching, and collaborative workflows.",
+				howIUseIt:
+					"Daily workflow for feature branching, atomic commits, code reviews, and managing releases cleanly.",
+				highlights: ["Branching", "Code Review", "Release Flow"],
+			},
+			{
+				name: "Docker",
+				img: cdn("docker"),
+				summary:
+					"Containerization platform for reproducible development and deployment environments.",
+				howIUseIt:
+					"I containerize backend services and databases so local development matches production without environment drift.",
+				highlights: ["Containers", "Docker Compose", "Reproducibility"],
+			},
+			{
+				name: "AWS",
+				img: "https://www.svgrepo.com/download/448266/aws.svg",
+				invertOnDark: true,
+				summary:
+					"Cloud infrastructure for compute, object storage, and scalable application hosting.",
+				howIUseIt:
+					"Used for cloud storage, IAM least-privilege policies, and deploying backend workloads.",
+				highlights: ["IAM", "Storage", "Cloud Hosting"],
+			},
+			{
+				name: "Vercel",
+				img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+				invertOnDark: true,
+				summary:
+					"Zero-config edge deployment platform with instant preview URLs for frontend apps.",
+				howIUseIt:
+					"Hosts my live web apps (Libronet, Dispensar, PhishShield, Medika) with automated Git-triggered CI/CD.",
+				highlights: ["Preview Deploys", "Edge CDN", "CI/CD"],
+			},
+			{
+				name: "GitHub Actions",
+				img: cdn("githubactions"),
+				summary:
+					"Automated CI/CD pipelines for linting, testing, and building on every push.",
+				howIUseIt:
+					"Configured to run TypeScript checks, ESLint, and build verification before merging changes.",
+				highlights: ["CI Pipelines", "Automated Checks", "Workflows"],
+			},
+			{
+				name: "Linux",
+				img: cdn("linux"),
+				summary:
+					"Open-source OS powering servers, containers, and security environments.",
+				howIUseIt:
+					"My daily development and server environment—comfortable with shell scripting, process management, and permissions.",
+				highlights: ["Shell", "Permissions", "Server Ops"],
+			},
+		],
+	},
+	{
+		id: "others",
+		title: "Web & Extensions",
+		shortTitle: "More",
+		icon: <LayoutGrid className="w-4 h-4" />,
+		skills: [
+			{
+				name: "Browser Extensions",
+				img: cdn("chrome"),
+				summary:
+					"Extending browser capabilities with background service workers and content scripts.",
+				howIUseIt:
+					"Built Manifest v3 extensions (PhishShield) that inspect page context safely and communicate with external APIs.",
+				highlights: ["Manifest v3", "Service Workers", "Content Scripts"],
+			},
+			{
+				name: "HTML5",
+				img: cdn("html5"),
+				summary:
+					"Semantic markup foundation for accessible, SEO-friendly web documents.",
+				howIUseIt:
+					"I structure interfaces with proper landmarks, ARIA attributes, and keyboard-accessible controls.",
+				highlights: ["Semantics", "Accessibility", "ARIA"],
+			},
+			{
+				name: "CSS3",
+				img: cdn("css3"),
+				summary:
+					"Modern styling with Grid, Flexbox, 3D transforms, and custom properties.",
+				howIUseIt:
+					"Used alongside Tailwind for custom keyframe animations, 3D perspective transforms, and responsive layouts.",
+				highlights: ["Grid & Flexbox", "3D Transforms", "Custom Props"],
+			},
+			{
+				name: "REST APIs",
+				img: cdn("postman"),
+				summary:
+					"Resource-oriented HTTP APIs for predictable client-server communication.",
+				howIUseIt:
+					"I design, test, and document clean endpoints with proper status codes, pagination, and error contracts.",
+				highlights: ["HTTP Contracts", "Testing", "Integration"],
 			},
 		],
 	},
